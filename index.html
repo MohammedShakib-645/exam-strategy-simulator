@@ -180,6 +180,23 @@
     .tip-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; color: var(--text); }
     .tip-text { font-size: 0.8rem; color: #94a3b8; line-height: 1.5; }
 
+    /* Chapter Suggestions */
+    .chap-suggest-list { display: flex; flex-direction: column; gap: 16px; }
+    .chap-suggest-item { background: var(--s2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .chap-suggest-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .chap-suggest-avatar { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0; }
+    .avatar-easy   { background: linear-gradient(135deg,#34d399,#059669); }
+    .avatar-medium { background: linear-gradient(135deg,#fbbf24,#d97706); }
+    .avatar-hard   { background: linear-gradient(135deg,#f87171,#dc2626); }
+    .chap-suggest-title { flex: 1; font-weight: 700; font-size: 0.92rem; }
+    .chap-suggest-body { padding: 14px 18px; }
+    .suggest-points { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .suggest-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; }
+    .suggest-points li .pt-num { min-width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .pt-easy   { background: rgba(16,185,129,0.15); color: #34d399; }
+    .pt-medium { background: rgba(245,158,11,0.15);  color: #fbbf24; }
+    .pt-hard   { background: rgba(239,68,68,0.15);   color: #f87171; }
+
     /* Footer */
     .footer { text-align: center; padding: 30px 0 10px; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 20px; }
     .footer a { color: var(--purple); text-decoration: none; }
@@ -288,6 +305,11 @@
         <h3><i class="fas fa-lightbulb"></i> Strategy Tips</h3>
         <div class="tips-grid" id="tipsGrid"></div>
       </div>
+      <div class="card">
+        <h3><i class="fas fa-graduation-cap"></i> Chapter-wise Learning Guide</h3>
+        <p class="hint">6 personalized preparation tips for each chapter based on its difficulty.</p>
+        <div class="chap-suggest-list" id="chapSuggestions"></div>
+      </div>
     </div>
 
   </main>
@@ -369,6 +391,7 @@ function generateStrategy() {
   renderPriority(sorted);
   renderDailyPlan(sorted, hoursPerDay);
   renderTips(chapters, examData, sr, hoursPerDay);
+  renderChapterSuggestions(chapters);
 
   document.getElementById("resultTitle").textContent = `Strategy for "${examData.name}"`;
   document.getElementById("resultSub").textContent = `${n} chapters · ${examData.totalHours}h total · ${examData.daysLeft} days · ${examData.chances} chance${examData.chances > 1 ? "s" : ""}`;
@@ -472,6 +495,59 @@ function renderTips(chapters, data, sr, hoursPerDay) {
   document.getElementById("tipsGrid").innerHTML = tips.map(t =>
     `<div class="tip-item"><div class="tip-icon">${t.icon}</div><div><div class="tip-title">${t.title}</div><div class="tip-text">${t.text}</div></div></div>`
   ).join("");
+}
+
+function renderChapterSuggestions(chapters) {
+  const TIPS = {
+    Easy: [
+      "Quick 20-min revision sessions are enough — don't over-invest time here.",
+      "Make flashcards for key terms and formulas of this chapter.",
+      "Self-test after every session to confirm you actually understood it.",
+      "Link the concepts to real-world examples for stronger memory.",
+      "Keep a 1-page summary note — perfect for last-day revision.",
+      "This is your scoring zone! Revise it once 2 days before the exam."
+    ],
+    Medium: [
+      "Break this chapter into 3–4 subtopics and study one subtopic per session.",
+      "Write your own notes while studying — don't just read passively.",
+      "After each subtopic, explain it in your own words without looking at notes.",
+      "Use a diagram or mind map to visualize how concepts connect.",
+      "Practice at least 5 problems or past-paper questions from this chapter.",
+      "Use 45-minute focused Pomodoro sessions — then take a 10-min break."
+    ],
+    Hard: [
+      "Start this chapter first — never save hard topics for the last day.",
+      "Watch a short video explanation before reading to build context.",
+      "Make a dedicated formula/concept sheet just for this chapter.",
+      "Revisit this chapter at least 3 times spaced across your study days.",
+      "Discuss the hardest concepts with a classmate or explain them out loud.",
+      "Solve 10+ previous-year questions specifically from this chapter."
+    ]
+  };
+
+  const container = document.getElementById("chapSuggestions");
+  container.innerHTML = chapters.map((c, i) => {
+    const cls = c.diff.toLowerCase();
+    const pts = TIPS[c.diff].map((tip, j) => `
+      <li>
+        <span class="pt-num pt-${cls}">${j+1}</span>
+        <span>${tip}</span>
+      </li>
+    `).join("");
+    return `
+      <div class="chap-suggest-item">
+        <div class="chap-suggest-header">
+          <div class="chap-suggest-avatar avatar-${cls}">${i+1}</div>
+          <div class="chap-suggest-title">${c.name}</div>
+          <span class="diff-tag diff-${cls}">${c.diff}</span>
+          <span class="hour-tag" style="margin-left:8px"><i class="fas fa-clock"></i> ${c.hours}h</span>
+        </div>
+        <div class="chap-suggest-body">
+          <ul class="suggest-points">${pts}</ul>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function resetAll() {
