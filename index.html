@@ -4,30 +4,214 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Exam Strategy Simulator</title>
-  <link rel="stylesheet" href="style.css?v=3"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #07070f; --s1: #0e0e1c; --s2: #141428;
+      --border: rgba(255,255,255,0.07);
+      --purple: #8b5cf6; --cyan: #06b6d4;
+      --green: #10b981; --orange: #f59e0b; --red: #ef4444;
+      --text: #f1f5f9; --muted: #64748b;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .app { max-width: 860px; margin: 0 auto; padding: 0 16px 60px; }
+    .hidden { display: none !important; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 60px 0 44px; position: relative; }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 320px;
+      background: radial-gradient(ellipse at center, rgba(139,92,246,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3);
+      color: var(--purple); border-radius: 999px; padding: 7px 18px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 22px; letter-spacing: 0.02em;
+    }
+    .hero-title { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .gradient-text {
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub { color: var(--muted); font-size: 1rem; max-width: 420px; margin: 0 auto; line-height: 1.6; }
+
+    /* Card */
+    .card { background: var(--s1); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 20px; }
+    .card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .card h2 i, .card h3 i { color: var(--purple); }
+    .card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .step-label { font-size: 0.7rem; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.8rem; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    label i { color: var(--purple); font-size: 0.75rem; }
+    input, select {
+      background: var(--s2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 0.88rem; outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    input:focus, select:focus { border-color: var(--purple); }
+    input::placeholder { color: #2d3748; }
+    select option { background: #0e0e1c; }
+
+    /* Chapter Row */
+    .chapter-row {
+      display: grid; grid-template-columns: 36px 1fr auto;
+      align-items: center; gap: 14px; padding: 14px 16px;
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px; transition: border-color 0.2s;
+    }
+    .chapter-row:hover { border-color: rgba(139,92,246,0.3); }
+    .chap-num {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+    }
+    .chap-name input { background: transparent; border: none; padding: 0; font-size: 0.9rem; font-weight: 500; color: var(--text); width: 100%; }
+    .chap-name input:focus { outline: none; border: none; }
+    .diff-select select { width: 120px; padding: 8px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Buttons */
+    .btn-next, .btn-generate {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: white; border: none; border-radius: 12px;
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      gap: 10px; transition: all 0.2s; letter-spacing: 0.01em;
+    }
+    .btn-next:hover, .btn-generate:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-next:active, .btn-generate:active { transform: scale(0.98); }
+    .btn-row { display: flex; gap: 12px; }
+    .btn-back {
+      padding: 14px 22px; background: var(--s2); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s; white-space: nowrap;
+    }
+    .btn-back:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+    .btn-generate { flex: 1; }
+    .btn-reset {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 18px; font-family: 'Inter', sans-serif;
+      font-size: 0.82rem; cursor: pointer; transition: all 0.15s;
+    }
+    .btn-reset:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+
+    /* Results */
+    .result-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+    .result-title-wrap h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+    .result-sub { color: var(--muted); font-size: 0.82rem; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: var(--s1); border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px; text-align: center; }
+    .stat-card .stat-num { font-size: 1.8rem; font-weight: 800; display: block; margin-bottom: 4px; line-height: 1; }
+    .stat-card .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Bar Chart */
+    .chart-card { overflow: hidden; }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .chart-legend { display: flex; align-items: center; gap: 14px; font-size: 0.75rem; color: var(--muted); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; }
+    .legend-dot.easy { background: #10b981; }
+    .legend-dot.medium { background: #f59e0b; }
+    .legend-dot.hard { background: #ef4444; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 220px; padding: 30px 4px 0; }
+    .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+    .bar {
+      width: 100%; border-radius: 8px 8px 0 0; min-height: 4px; position: relative;
+      transition: height 1s cubic-bezier(0.34,1.56,0.64,1); cursor: default;
+    }
+    .bar::after {
+      content: attr(data-hours)'h'; position: absolute; top: -24px; left: 50%;
+      transform: translateX(-50%); font-size: 0.7rem; font-weight: 700;
+      color: var(--text); white-space: nowrap;
+    }
+    .bar:hover { filter: brightness(1.25); }
+    .bar.easy   { background: linear-gradient(180deg, #34d399, #059669); }
+    .bar.medium { background: linear-gradient(180deg, #fbbf24, #d97706); }
+    .bar.hard   { background: linear-gradient(180deg, #f87171, #dc2626); }
+    .bar-label { font-size: 0.68rem; color: var(--muted); text-align: center; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Priority */
+    .priority-list { display: flex; flex-direction: column; gap: 10px; }
+    .priority-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--s2); border: 1px solid var(--border); border-radius: 12px; }
+    .priority-rank { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+    .rank-1 { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .rank-2 { background: rgba(156,163,175,0.12); color: #9ca3af; }
+    .rank-3 { background: rgba(180,83,9,0.12); color: #b45309; }
+    .rank-other { background: rgba(100,116,139,0.1); color: var(--muted); }
+    .priority-name { flex: 1; font-weight: 600; font-size: 0.9rem; }
+    .priority-meta { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+    .diff-tag { padding: 3px 10px; border-radius: 20px; font-weight: 600; font-size: 0.72rem; }
+    .diff-easy   { background: rgba(16,185,129,0.12); color: #34d399; }
+    .diff-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+    .diff-hard   { background: rgba(239,68,68,0.12); color: #f87171; }
+    .hour-tag { color: var(--muted); font-size: 0.78rem; }
+
+    /* Daily Plan */
+    .daily-plan { display: flex; flex-direction: column; gap: 10px; }
+    .day-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; background: var(--s2); border: 1px solid var(--border); border-radius: 12px; }
+    .day-label { min-width: 54px; font-size: 0.72rem; font-weight: 700; color: var(--purple); background: rgba(139,92,246,0.1); border-radius: 7px; padding: 4px 8px; text-align: center; flex-shrink: 0; margin-top: 2px; }
+    .day-content { flex: 1; }
+    .day-chapters { font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .day-hours { font-size: 0.75rem; color: var(--muted); }
+
+    /* Tips */
+    .tips-card { background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(6,182,212,0.04)); }
+    .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tip-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
+    .tip-icon { font-size: 1.2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .tip-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; color: var(--text); }
+    .tip-text { font-size: 0.8rem; color: #94a3b8; line-height: 1.5; }
+
+    /* Footer */
+    .footer { text-align: center; padding: 30px 0 10px; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 20px; }
+    .footer a { color: var(--purple); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 2rem; }
+      .form-grid  { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .tips-grid  { grid-template-columns: 1fr; }
+      .bar-chart  { gap: 8px; height: 180px; }
+      .result-header { flex-direction: column; gap: 12px; }
+    }
+  </style>
 </head>
 <body>
-
 <div class="app">
 
-  <!-- ── HERO HEADER ── -->
+  <!-- HERO -->
   <header class="hero">
     <div class="hero-inner">
       <div class="hero-badge"><i class="fas fa-bolt"></i> Smart Study Planner</div>
       <h1 class="hero-title">Exam Strategy<br/><span class="gradient-text">Simulator</span></h1>
-      <p class="hero-sub">Tell us your chapters, difficulty & time — we'll build your perfect strategy.</p>
+      <p class="hero-sub">Tell us your chapters, difficulty &amp; time — we'll build your perfect study strategy.</p>
     </div>
   </header>
 
-  <main class="main">
+  <main>
 
-    <!-- ── STEP 1: OVERVIEW ── -->
+    <!-- STEP 1 -->
     <div class="card" id="step1">
       <div class="step-label">Step 1 of 2</div>
       <h2><i class="fas fa-book-open"></i> Exam Overview</h2>
-
       <div class="form-grid">
         <div class="form-group full">
           <label>Exam / Subject Name</label>
@@ -35,10 +219,10 @@
         </div>
         <div class="form-group">
           <label><i class="fas fa-list-ol"></i> Total Chapters</label>
-          <input type="number" id="chapCount" placeholder="e.g. 5" min="1" max="20" oninput="buildChapterForm()"/>
+          <input type="number" id="chapCount" placeholder="e.g. 5" min="1" max="20"/>
         </div>
         <div class="form-group">
-          <label><i class="fas fa-clock"></i> Total Time Available (hours)</label>
+          <label><i class="fas fa-clock"></i> Total Hours Available</label>
           <input type="number" id="totalHours" placeholder="e.g. 20" min="1"/>
         </div>
         <div class="form-group">
@@ -55,47 +239,31 @@
           <input type="number" id="daysLeft" placeholder="e.g. 7" min="1"/>
         </div>
       </div>
-
-      <button class="btn-next" onclick="nextStep()">
-        Next: Add Chapters <i class="fas fa-arrow-right"></i>
-      </button>
+      <button class="btn-next" onclick="nextStep()">Next: Add Chapters &nbsp;<i class="fas fa-arrow-right"></i></button>
     </div>
 
-    <!-- ── STEP 2: CHAPTERS ── -->
+    <!-- STEP 2 -->
     <div class="card hidden" id="step2">
       <div class="step-label">Step 2 of 2</div>
       <h2><i class="fas fa-layer-group"></i> Chapter Details</h2>
       <p class="hint">Rate each chapter's difficulty so we can allocate your time wisely.</p>
       <div id="chaptersForm"></div>
-
       <div class="btn-row">
-        <button class="btn-back" onclick="prevStep()">
-          <i class="fas fa-arrow-left"></i> Back
-        </button>
-        <button class="btn-generate" onclick="generateStrategy()">
-          <i class="fas fa-magic"></i> Generate My Strategy
-        </button>
+        <button class="btn-back" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn-generate" onclick="generateStrategy()"><i class="fas fa-magic"></i> Generate My Strategy</button>
       </div>
     </div>
 
-    <!-- ── RESULTS ── -->
+    <!-- RESULTS -->
     <div id="results" class="hidden">
-
-      <!-- Result Header -->
       <div class="result-header">
         <div class="result-title-wrap">
           <h2 id="resultTitle">Your Strategy is Ready!</h2>
           <p id="resultSub" class="result-sub"></p>
         </div>
-        <button class="btn-reset" onclick="resetAll()">
-          <i class="fas fa-redo"></i> Start Over
-        </button>
+        <button class="btn-reset" onclick="resetAll()"><i class="fas fa-redo"></i> Start Over</button>
       </div>
-
-      <!-- Overview Stats -->
       <div class="stats-grid" id="overviewStats"></div>
-
-      <!-- Bar Chart -->
       <div class="card chart-card">
         <div class="chart-header">
           <h3><i class="fas fa-chart-bar"></i> Time Allocation per Chapter</h3>
@@ -107,26 +275,19 @@
         </div>
         <div class="bar-chart" id="barChart"></div>
       </div>
-
-      <!-- Chapter Priority Table -->
       <div class="card">
         <h3><i class="fas fa-sort-amount-down"></i> Study Priority Order</h3>
         <p class="hint">Study hardest chapters first when your mind is fresh.</p>
         <div class="priority-list" id="priorityList"></div>
       </div>
-
-      <!-- Daily Plan -->
       <div class="card">
         <h3><i class="fas fa-calendar-check"></i> Your Daily Study Plan</h3>
         <div class="daily-plan" id="dailyPlan"></div>
       </div>
-
-      <!-- Strategy Tips -->
       <div class="card tips-card">
         <h3><i class="fas fa-lightbulb"></i> Strategy Tips</h3>
         <div class="tips-grid" id="tipsGrid"></div>
       </div>
-
     </div>
 
   </main>
@@ -135,9 +296,193 @@
     Made by <a href="https://github.com/MohammedShakib-645" target="_blank">Mohammed Shakib</a>
     &nbsp;·&nbsp; Python + Flask + HTML + CSS
   </footer>
-
 </div>
 
-<script src="script.js?v=3"></script>
+<script>
+const DIFF_WEIGHT = { Easy: 1, Medium: 1.8, Hard: 3 };
+let examData = {};
+
+function nextStep() {
+  const chapCount  = parseInt(document.getElementById("chapCount").value);
+  const totalHours = parseFloat(document.getElementById("totalHours").value);
+  const examName   = document.getElementById("examName").value.trim();
+  const daysLeft   = parseInt(document.getElementById("daysLeft").value);
+  if (!examName || !chapCount || !totalHours || !daysLeft || chapCount < 1) {
+    alert("Please fill all fields."); return;
+  }
+  examData = { name: examName, chapCount, totalHours, daysLeft, chances: parseInt(document.getElementById("chances").value) };
+  buildChapterForm();
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+}
+
+function prevStep() {
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("step1").classList.remove("hidden");
+}
+
+function buildChapterForm() {
+  const n = examData.chapCount;
+  const container = document.getElementById("chaptersForm");
+  container.innerHTML = "";
+  for (let i = 1; i <= n; i++) {
+    const row = document.createElement("div");
+    row.className = "chapter-row";
+    row.innerHTML = `
+      <div class="chap-num">${i}</div>
+      <div class="chap-name"><input type="text" id="chapName_${i}" placeholder="Chapter ${i} name..."/></div>
+      <div class="diff-select">
+        <select id="chapDiff_${i}">
+          <option value="Easy">🟢 Easy</option>
+          <option value="Medium" selected>🟡 Medium</option>
+          <option value="Hard">🔴 Hard</option>
+        </select>
+      </div>`;
+    container.appendChild(row);
+  }
+}
+
+function generateStrategy() {
+  const n = examData.chapCount;
+  const chapters = [];
+  for (let i = 1; i <= n; i++) {
+    const name = document.getElementById(`chapName_${i}`).value.trim() || `Chapter ${i}`;
+    const diff = document.getElementById(`chapDiff_${i}`).value;
+    chapters.push({ name, diff, weight: DIFF_WEIGHT[diff] });
+  }
+  const totalWeight = chapters.reduce((s, c) => s + c.weight, 0);
+  chapters.forEach(c => { c.hours = parseFloat(((c.weight / totalWeight) * examData.totalHours).toFixed(1)); });
+  const sorted = [...chapters].sort((a, b) => b.weight - a.weight);
+
+  const hardCount = chapters.filter(c => c.diff === "Hard").length;
+  const hoursPerDay = parseFloat((examData.totalHours / examData.daysLeft).toFixed(1));
+  let sr = 70;
+  if (hoursPerDay >= 4) sr += 15;
+  if (hoursPerDay >= 6) sr += 10;
+  if (hardCount / n > 0.5) sr -= 15;
+  if (examData.chances >= 2) sr += 8;
+  if (examData.daysLeft >= 7) sr += 7;
+  sr = Math.min(98, Math.max(30, Math.round(sr)));
+
+  renderStats(chapters, sr, hoursPerDay);
+  renderBarChart(chapters);
+  renderPriority(sorted);
+  renderDailyPlan(sorted, hoursPerDay);
+  renderTips(chapters, examData, sr, hoursPerDay);
+
+  document.getElementById("resultTitle").textContent = `Strategy for "${examData.name}"`;
+  document.getElementById("resultSub").textContent = `${n} chapters · ${examData.totalHours}h total · ${examData.daysLeft} days · ${examData.chances} chance${examData.chances > 1 ? "s" : ""}`;
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderStats(chapters, sr, hoursPerDay) {
+  const items = [
+    { num: examData.chapCount, label: "Chapters", color: "#a78bfa" },
+    { num: examData.totalHours + "h", label: "Total Hours", color: "#22d3ee" },
+    { num: hoursPerDay + "h", label: "Hours / Day", color: "#34d399" },
+    { num: sr + "%", label: "Success Rate", color: sr >= 70 ? "#34d399" : sr >= 50 ? "#fbbf24" : "#f87171" },
+  ];
+  document.getElementById("overviewStats").innerHTML = items.map(i =>
+    `<div class="stat-card"><span class="stat-num" style="color:${i.color}">${i.num}</span><span class="stat-lbl">${i.label}</span></div>`
+  ).join("");
+}
+
+function renderBarChart(chapters) {
+  const chart = document.getElementById("barChart");
+  chart.innerHTML = "";
+  const maxH = Math.max(...chapters.map(c => c.hours));
+  chapters.forEach(c => {
+    const pct = Math.max(8, (c.hours / maxH) * 100);
+    const wrap = document.createElement("div");
+    wrap.className = "bar-wrap";
+    wrap.innerHTML = `
+      <div class="bar ${c.diff.toLowerCase()}" style="height:0%" data-hours="${c.hours}" data-target="${pct.toFixed(1)}"></div>
+      <div class="bar-label" title="${c.name}">${c.name}</div>`;
+    chart.appendChild(wrap);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll(".bar").forEach(b => { b.style.height = b.dataset.target + "%"; });
+  }));
+}
+
+function renderPriority(sorted) {
+  document.getElementById("priorityList").innerHTML = sorted.map((c, i) => {
+    const rc = i===0?"rank-1":i===1?"rank-2":i===2?"rank-3":"rank-other";
+    const medal = i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1);
+    return `<div class="priority-item">
+      <div class="priority-rank ${rc}">${medal}</div>
+      <div class="priority-name">${c.name}</div>
+      <div class="priority-meta">
+        <span class="diff-tag diff-${c.diff.toLowerCase()}">${c.diff}</span>
+        <span class="hour-tag"><i class="fas fa-clock"></i> ${c.hours}h</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderDailyPlan(sorted, hoursPerDay) {
+  const plan = document.getElementById("dailyPlan");
+  plan.innerHTML = "";
+  let remaining = sorted.map(c => ({ ...c, hoursLeft: c.hours }));
+  let schedule = [], dayChaps = [], dayUsed = 0, dayLeft = hoursPerDay;
+  remaining.forEach((chap, idx) => {
+    let needed = chap.hoursLeft;
+    while (needed > 0.05) {
+      const use = Math.min(needed, dayLeft);
+      dayChaps.push({ name: chap.name, diff: chap.diff, hours: parseFloat(use.toFixed(1)) });
+      dayUsed += use; needed -= use; dayLeft -= use;
+      if (dayLeft < 0.3) {
+        schedule.push({ chapters: [...dayChaps], totalH: parseFloat(dayUsed.toFixed(1)) });
+        dayChaps = []; dayLeft = hoursPerDay; dayUsed = 0;
+      }
+    }
+  });
+  if (dayChaps.length) schedule.push({ chapters: dayChaps, totalH: parseFloat(dayUsed.toFixed(1)) });
+
+  const shown = Math.min(schedule.length, examData.daysLeft);
+  for (let d = 0; d < shown; d++) {
+    const e = schedule[d];
+    const names = e.chapters.map(c => `<span class="diff-tag diff-${c.diff.toLowerCase()}">${c.name} (${c.hours}h)</span>`).join("");
+    const row = document.createElement("div");
+    row.className = "day-row";
+    row.innerHTML = `<div class="day-label">Day ${d+1}</div><div class="day-content"><div class="day-chapters">${names}</div><div class="day-hours"><i class="fas fa-clock"></i> ${e.totalH}h planned</div></div>`;
+    plan.appendChild(row);
+  }
+  if (examData.daysLeft > shown) {
+    const row = document.createElement("div");
+    row.className = "day-row";
+    row.innerHTML = `<div class="day-label">Day ${shown+1}+</div><div class="day-content"><div class="day-chapters"><span class="diff-tag diff-easy">📝 Revision &amp; Mock Tests</span></div><div class="day-hours"><i class="fas fa-clock"></i> ${hoursPerDay}h revision daily</div></div>`;
+    plan.appendChild(row);
+  }
+}
+
+function renderTips(chapters, data, sr, hoursPerDay) {
+  const hc = chapters.filter(c=>c.diff==="Hard").length;
+  const ec = chapters.filter(c=>c.diff==="Easy").length;
+  const tips = [
+    { icon:"🔴", title:"Hard Chapters First", text:`You have ${hc} hard chapter${hc!==1?"s":""}. Tackle them when your focus is highest.` },
+    { icon:"⏱️", title:`${hoursPerDay}h Per Day`, text: hoursPerDay>=4?"Great daily commitment! Stick to this schedule.":"Try to squeeze 1–2 extra hours if possible." },
+    { icon: data.chances>1?"✅":"⚠️", title: data.chances>1?`${data.chances} Chances Available`:"Only 1 Chance!", text: data.chances>1?"Still aim for your best in the first attempt.":"No second chance. Be thorough with every chapter." },
+    { icon:"🟢", title:"Easy Chapters = Confidence", text: ec>0?`${ec} easy chapter${ec!==1?"s":""} can be quickly revised before the exam for confidence.`:"Short breaks between tough topics prevent burnout." },
+    { icon: sr>=70?"🏆":"📈", title:`${sr}% Success Rate`, text: sr>=80?"Excellent! Follow the plan and you're well set.":sr>=60?"Good chance — focus on hard chapters.":"Tight timeline! Increase daily hours, cut distractions." },
+    { icon:"📅", title:`${data.daysLeft} Days to Exam`, text: data.daysLeft>=7?"Enough time if you follow the daily plan.":"Short timeline! Follow the plan strictly, no skipping." }
+  ];
+  document.getElementById("tipsGrid").innerHTML = tips.map(t =>
+    `<div class="tip-item"><div class="tip-icon">${t.icon}</div><div><div class="tip-title">${t.title}</div><div class="tip-text">${t.text}</div></div></div>`
+  ).join("");
+}
+
+function resetAll() {
+  document.getElementById("results").classList.add("hidden");
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("step1").classList.remove("hidden");
+  document.querySelectorAll("input").forEach(i => i.value = "");
+  document.getElementById("chaptersForm").innerHTML = "";
+  examData = {};
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
 </body>
 </html>
