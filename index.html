@@ -7,207 +7,196 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #07070f; --s1: #0e0e1c; --s2: #141428;
-      --border: rgba(255,255,255,0.07);
-      --purple: #8b5cf6; --cyan: #06b6d4;
-      --green: #10b981; --orange: #f59e0b; --red: #ef4444;
-      --text: #f1f5f9; --muted: #64748b;
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#07070f;--s1:#0e0e1c;--s2:#141428;
+      --border:rgba(255,255,255,0.07);
+      --purple:#8b5cf6;--cyan:#06b6d4;
+      --green:#10b981;--orange:#f59e0b;--red:#ef4444;
+      --text:#f1f5f9;--muted:#64748b;
     }
-
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .app { max-width: 860px; margin: 0 auto; padding: 0 16px 60px; }
-    .hidden { display: none !important; }
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .app{max-width:880px;margin:0 auto;padding:0 16px 60px}
+    .hidden{display:none!important}
 
     /* Hero */
-    .hero { text-align: center; padding: 60px 0 44px; position: relative; }
-    .hero::before {
-      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 700px; height: 320px;
-      background: radial-gradient(ellipse at center, rgba(139,92,246,0.2) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-inner { position: relative; z-index: 1; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3);
-      color: var(--purple); border-radius: 999px; padding: 7px 18px;
-      font-size: 0.8rem; font-weight: 600; margin-bottom: 22px; letter-spacing: 0.02em;
-    }
-    .hero-title { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.02em; }
-    .gradient-text {
-      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .hero-sub { color: var(--muted); font-size: 1rem; max-width: 420px; margin: 0 auto; line-height: 1.6; }
+    .hero{text-align:center;padding:60px 0 44px;position:relative}
+    .hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:700px;height:320px;
+      background:radial-gradient(ellipse at center,rgba(139,92,246,0.2) 0%,transparent 70%);
+      pointer-events:none}
+    .hero-inner{position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:7px;
+      background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.3);
+      color:var(--purple);border-radius:999px;padding:7px 18px;
+      font-size:0.8rem;font-weight:600;margin-bottom:22px}
+    .hero-title{font-size:3rem;font-weight:800;line-height:1.15;margin-bottom:14px;letter-spacing:-0.02em}
+    .gradient-text{background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-sub{color:var(--muted);font-size:1rem;max-width:420px;margin:0 auto;line-height:1.6}
 
     /* Card */
-    .card { background: var(--s1); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 20px; }
-    .card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-    .card h2 i, .card h3 i { color: var(--purple); }
-    .card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    .step-label { font-size: 0.7rem; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
-    .hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:20px}
+    .card h2{font-size:1.1rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .card h2 i,.card h3 i{color:var(--purple)}
+    .card h3{font-size:0.95rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .step-label{font-size:0.7rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:10px}
+    .hint{font-size:0.82rem;color:var(--muted);margin-bottom:20px;line-height:1.5}
 
     /* Form */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-    .form-group { display: flex; flex-direction: column; gap: 7px; }
-    .form-group.full { grid-column: 1 / -1; }
-    label { font-size: 0.8rem; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    label i { color: var(--purple); font-size: 0.75rem; }
-    input, select {
-      background: var(--s2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px 14px; color: var(--text); font-family: 'Inter', sans-serif;
-      font-size: 0.88rem; outline: none; transition: border-color 0.2s; width: 100%;
-    }
-    input:focus, select:focus { border-color: var(--purple); }
-    input::placeholder { color: #2d3748; }
-    select option { background: #0e0e1c; }
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+    .form-group{display:flex;flex-direction:column;gap:7px}
+    .form-group.full{grid-column:1/-1}
+    label{font-size:0.8rem;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px}
+    label i{color:var(--purple);font-size:0.75rem}
+    input,select{background:var(--s2);border:1px solid var(--border);border-radius:10px;
+      padding:12px 14px;color:var(--text);font-family:'Inter',sans-serif;
+      font-size:0.88rem;outline:none;transition:border-color 0.2s;width:100%}
+    input:focus,select:focus{border-color:var(--purple)}
+    input::placeholder{color:#2d3748}
+    select option{background:#0e0e1c}
 
     /* Chapter Row */
-    .chapter-row {
-      display: grid; grid-template-columns: 36px 1fr auto;
-      align-items: center; gap: 14px; padding: 14px 16px;
-      background: var(--s2); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 10px; transition: border-color 0.2s;
-    }
-    .chapter-row:hover { border-color: rgba(139,92,246,0.3); }
-    .chap-num {
-      width: 36px; height: 36px; border-radius: 9px;
-      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
-    }
-    .chap-name input { background: transparent; border: none; padding: 0; font-size: 0.9rem; font-weight: 500; color: var(--text); width: 100%; }
-    .chap-name input:focus { outline: none; border: none; }
-    .diff-select select { width: 120px; padding: 8px 10px; font-size: 0.82rem; border-radius: 8px; }
+    .chapter-row{display:grid;grid-template-columns:36px 1fr auto;
+      align-items:center;gap:14px;padding:14px 16px;
+      background:var(--s2);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;transition:border-color 0.2s}
+    .chapter-row:hover{border-color:rgba(139,92,246,0.3)}
+    .chap-num{width:36px;height:36px;border-radius:9px;
+      background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+      display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;flex-shrink:0}
+    .chap-name input{background:transparent;border:none;padding:0;font-size:0.9rem;font-weight:500;color:var(--text);width:100%}
+    .chap-name input:focus{outline:none;border:none}
+    .diff-select select{width:120px;padding:8px 10px;font-size:0.82rem;border-radius:8px}
 
     /* Buttons */
-    .btn-next, .btn-generate {
-      width: 100%; padding: 14px;
-      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-      color: white; border: none; border-radius: 12px;
-      font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      gap: 10px; transition: all 0.2s; letter-spacing: 0.01em;
-    }
-    .btn-next:hover, .btn-generate:hover { opacity: 0.88; transform: translateY(-1px); }
-    .btn-next:active, .btn-generate:active { transform: scale(0.98); }
-    .btn-row { display: flex; gap: 12px; }
-    .btn-back {
-      padding: 14px 22px; background: var(--s2); color: var(--muted);
-      border: 1px solid var(--border); border-radius: 12px;
-      font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s; white-space: nowrap;
-    }
-    .btn-back:hover { background: rgba(255,255,255,0.06); color: var(--text); }
-    .btn-generate { flex: 1; }
-    .btn-reset {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--muted); border: 1px solid var(--border);
-      border-radius: 9px; padding: 9px 18px; font-family: 'Inter', sans-serif;
-      font-size: 0.82rem; cursor: pointer; transition: all 0.15s;
-    }
-    .btn-reset:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+    .btn-next,.btn-generate{width:100%;padding:14px;
+      background:linear-gradient(135deg,#8b5cf6,#6d28d9);
+      color:white;border:none;border-radius:12px;
+      font-family:'Inter',sans-serif;font-size:0.95rem;font-weight:700;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+      transition:all 0.2s;letter-spacing:0.01em}
+    .btn-next:hover,.btn-generate:hover{opacity:0.88;transform:translateY(-1px)}
+    .btn-next:active,.btn-generate:active{transform:scale(0.98)}
+    .btn-row{display:flex;gap:12px}
+    .btn-back{padding:14px 22px;background:var(--s2);color:var(--muted);
+      border:1px solid var(--border);border-radius:12px;
+      font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:600;
+      cursor:pointer;display:flex;align-items:center;gap:8px;transition:all 0.15s;white-space:nowrap}
+    .btn-back:hover{background:rgba(255,255,255,0.06);color:var(--text)}
+    .btn-generate{flex:1}
+    .btn-reset{display:inline-flex;align-items:center;gap:8px;
+      background:transparent;color:var(--muted);border:1px solid var(--border);
+      border-radius:9px;padding:9px 18px;font-family:'Inter',sans-serif;
+      font-size:0.82rem;cursor:pointer;transition:all 0.15s}
+    .btn-reset:hover{background:rgba(255,255,255,0.05);color:var(--text)}
 
     /* Results */
-    .result-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-    .result-title-wrap h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
-    .result-sub { color: var(--muted); font-size: 0.82rem; }
+    .result-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+    .result-title-wrap h2{font-size:1.5rem;font-weight:700;margin-bottom:4px}
+    .result-sub{color:var(--muted);font-size:0.82rem}
 
     /* Stats */
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
-    .stat-card { background: var(--s1); border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px; text-align: center; }
-    .stat-card .stat-num { font-size: 1.8rem; font-weight: 800; display: block; margin-bottom: 4px; line-height: 1; }
-    .stat-card .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .stat-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:18px 14px;text-align:center}
+    .stat-card .stat-num{font-size:1.8rem;font-weight:800;display:block;margin-bottom:4px;line-height:1}
+    .stat-card .stat-lbl{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
 
     /* Bar Chart */
-    .chart-card { overflow: hidden; }
-    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
-    .chart-legend { display: flex; align-items: center; gap: 14px; font-size: 0.75rem; color: var(--muted); }
-    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; }
-    .legend-dot.easy { background: #10b981; }
-    .legend-dot.medium { background: #f59e0b; }
-    .legend-dot.hard { background: #ef4444; }
-    .bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 220px; padding: 30px 4px 0; }
-    .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
-    .bar {
-      width: 100%; border-radius: 8px 8px 0 0; min-height: 4px; position: relative;
-      transition: height 1s cubic-bezier(0.34,1.56,0.64,1); cursor: default;
-    }
-    .bar::after {
-      content: attr(data-hours)'h'; position: absolute; top: -24px; left: 50%;
-      transform: translateX(-50%); font-size: 0.7rem; font-weight: 700;
-      color: var(--text); white-space: nowrap;
-    }
-    .bar:hover { filter: brightness(1.25); }
-    .bar.easy   { background: linear-gradient(180deg, #34d399, #059669); }
-    .bar.medium { background: linear-gradient(180deg, #fbbf24, #d97706); }
-    .bar.hard   { background: linear-gradient(180deg, #f87171, #dc2626); }
-    .bar-label { font-size: 0.68rem; color: var(--muted); text-align: center; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+    .chart-legend{display:flex;align-items:center;gap:14px;font-size:0.75rem;color:var(--muted)}
+    .legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px}
+    .legend-dot.easy{background:#10b981}.legend-dot.medium{background:#f59e0b}.legend-dot.hard{background:#ef4444}
+    .bar-chart{display:flex;align-items:flex-end;gap:14px;height:220px;padding:30px 4px 0}
+    .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+    .bar{width:100%;border-radius:8px 8px 0 0;min-height:4px;position:relative;
+      transition:height 1s cubic-bezier(0.34,1.56,0.64,1);cursor:default}
+    .bar::after{content:attr(data-hours)'h';position:absolute;top:-24px;left:50%;
+      transform:translateX(-50%);font-size:0.7rem;font-weight:700;color:var(--text);white-space:nowrap}
+    .bar:hover{filter:brightness(1.25)}
+    .bar.easy{background:linear-gradient(180deg,#34d399,#059669)}
+    .bar.medium{background:linear-gradient(180deg,#fbbf24,#d97706)}
+    .bar.hard{background:linear-gradient(180deg,#f87171,#dc2626)}
+    .bar-label{font-size:0.68rem;color:var(--muted);text-align:center;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
     /* Priority */
-    .priority-list { display: flex; flex-direction: column; gap: 10px; }
-    .priority-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--s2); border: 1px solid var(--border); border-radius: 12px; }
-    .priority-rank { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
-    .rank-1 { background: rgba(251,191,36,0.15); color: #fbbf24; }
-    .rank-2 { background: rgba(156,163,175,0.12); color: #9ca3af; }
-    .rank-3 { background: rgba(180,83,9,0.12); color: #b45309; }
-    .rank-other { background: rgba(100,116,139,0.1); color: var(--muted); }
-    .priority-name { flex: 1; font-weight: 600; font-size: 0.9rem; }
-    .priority-meta { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
-    .diff-tag { padding: 3px 10px; border-radius: 20px; font-weight: 600; font-size: 0.72rem; }
-    .diff-easy   { background: rgba(16,185,129,0.12); color: #34d399; }
-    .diff-medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
-    .diff-hard   { background: rgba(239,68,68,0.12); color: #f87171; }
-    .hour-tag { color: var(--muted); font-size: 0.78rem; }
+    .priority-list{display:flex;flex-direction:column;gap:10px}
+    .priority-item{display:flex;align-items:center;gap:14px;padding:14px 16px;
+      background:var(--s2);border:1px solid var(--border);border-radius:12px}
+    .priority-rank{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;
+      justify-content:center;font-size:0.8rem;font-weight:800;flex-shrink:0}
+    .rank-1{background:rgba(251,191,36,0.15);color:#fbbf24}
+    .rank-2{background:rgba(156,163,175,0.12);color:#9ca3af}
+    .rank-3{background:rgba(180,83,9,0.12);color:#b45309}
+    .rank-other{background:rgba(100,116,139,0.1);color:var(--muted)}
+    .priority-name{flex:1;font-weight:600;font-size:0.9rem}
+    .priority-meta{display:flex;align-items:center;gap:10px;font-size:0.8rem}
+    .diff-tag{padding:3px 10px;border-radius:20px;font-weight:600;font-size:0.72rem}
+    .diff-easy{background:rgba(16,185,129,0.12);color:#34d399}
+    .diff-medium{background:rgba(245,158,11,0.12);color:#fbbf24}
+    .diff-hard{background:rgba(239,68,68,0.12);color:#f87171}
+    .hour-tag{color:var(--muted);font-size:0.78rem}
 
     /* Daily Plan */
-    .daily-plan { display: flex; flex-direction: column; gap: 10px; }
-    .day-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; background: var(--s2); border: 1px solid var(--border); border-radius: 12px; }
-    .day-label { min-width: 54px; font-size: 0.72rem; font-weight: 700; color: var(--purple); background: rgba(139,92,246,0.1); border-radius: 7px; padding: 4px 8px; text-align: center; flex-shrink: 0; margin-top: 2px; }
-    .day-content { flex: 1; }
-    .day-chapters { font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .day-hours { font-size: 0.75rem; color: var(--muted); }
+    .daily-plan{display:flex;flex-direction:column;gap:10px}
+    .day-row{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;
+      background:var(--s2);border:1px solid var(--border);border-radius:12px}
+    .day-label{min-width:54px;font-size:0.72rem;font-weight:700;color:var(--purple);
+      background:rgba(139,92,246,0.1);border-radius:7px;padding:4px 8px;text-align:center;flex-shrink:0;margin-top:2px}
+    .day-content{flex:1}
+    .day-chapters{font-size:0.85rem;font-weight:500;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px}
+    .day-hours{font-size:0.75rem;color:var(--muted)}
 
     /* Tips */
-    .tips-card { background: linear-gradient(135deg, rgba(139,92,246,0.06), rgba(6,182,212,0.04)); }
-    .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .tip-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
-    .tip-icon { font-size: 1.2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
-    .tip-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; color: var(--text); }
-    .tip-text { font-size: 0.8rem; color: #94a3b8; line-height: 1.5; }
+    .tips-card{background:linear-gradient(135deg,rgba(139,92,246,0.06),rgba(6,182,212,0.04))}
+    .tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tip-item{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--border);border-radius:12px}
+    .tip-icon{font-size:1.2rem;flex-shrink:0;line-height:1;margin-top:2px}
+    .tip-title{font-weight:600;font-size:0.85rem;margin-bottom:4px;color:var(--text)}
+    .tip-text{font-size:0.8rem;color:#94a3b8;line-height:1.5}
 
     /* Chapter Suggestions */
-    .chap-suggest-list { display: flex; flex-direction: column; gap: 16px; }
-    .chap-suggest-item { background: var(--s2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .chap-suggest-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-    .chap-suggest-avatar { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0; }
-    .avatar-easy   { background: linear-gradient(135deg,#34d399,#059669); }
-    .avatar-medium { background: linear-gradient(135deg,#fbbf24,#d97706); }
-    .avatar-hard   { background: linear-gradient(135deg,#f87171,#dc2626); }
-    .chap-suggest-title { flex: 1; font-weight: 700; font-size: 0.92rem; }
-    .chap-suggest-body { padding: 14px 18px; }
-    .suggest-points { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .suggest-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; }
-    .suggest-points li .pt-num { min-width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-    .pt-easy   { background: rgba(16,185,129,0.15); color: #34d399; }
-    .pt-medium { background: rgba(245,158,11,0.15);  color: #fbbf24; }
-    .pt-hard   { background: rgba(239,68,68,0.15);   color: #f87171; }
+    .chap-suggest-list{display:flex;flex-direction:column;gap:16px}
+    .chap-suggest-item{background:var(--s2);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .chap-suggest-header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}
+    .chap-suggest-avatar{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:800;flex-shrink:0}
+    .avatar-easy{background:linear-gradient(135deg,#34d399,#059669)}
+    .avatar-medium{background:linear-gradient(135deg,#fbbf24,#d97706)}
+    .avatar-hard{background:linear-gradient(135deg,#f87171,#dc2626)}
+    .chap-suggest-title{flex:1;font-weight:700;font-size:0.92rem}
+    .chap-suggest-body{padding:16px 18px}
+    .suggest-points{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .suggest-points li{display:flex;align-items:flex-start;gap:10px;font-size:0.82rem;color:#cbd5e1;line-height:1.5}
+    .pt-num{min-width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;margin-top:1px}
+    .pt-easy{background:rgba(16,185,129,0.15);color:#34d399}
+    .pt-medium{background:rgba(245,158,11,0.15);color:#fbbf24}
+    .pt-hard{background:rgba(239,68,68,0.15);color:#f87171}
+
+    /* YouTube Section */
+    .yt-section{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+    .yt-label{font-size:0.75rem;font-weight:700;color:#ff4e6a;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+    .yt-cards{display:flex;flex-direction:column;gap:8px}
+    .yt-card{display:flex;align-items:center;gap:12px;padding:10px 14px;
+      background:rgba(255,78,106,0.06);border:1px solid rgba(255,78,106,0.15);
+      border-radius:10px;text-decoration:none;transition:all 0.15s}
+    .yt-card:hover{background:rgba(255,78,106,0.12);border-color:rgba(255,78,106,0.3);transform:translateX(3px)}
+    .yt-icon{width:32px;height:32px;border-radius:8px;background:#ff4e6a;
+      display:flex;align-items:center;justify-content:center;color:white;font-size:0.8rem;flex-shrink:0}
+    .yt-info{flex:1}
+    .yt-name{font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:2px}
+    .yt-desc{font-size:0.72rem;color:var(--muted)}
+    .yt-arrow{color:var(--muted);font-size:0.75rem}
 
     /* Footer */
-    .footer { text-align: center; padding: 30px 0 10px; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 20px; }
-    .footer a { color: var(--purple); text-decoration: none; }
+    .footer{text-align:center;padding:30px 0 10px;font-size:0.75rem;color:var(--muted);border-top:1px solid var(--border);margin-top:20px}
+    .footer a{color:var(--purple);text-decoration:none}
 
-    @media (max-width: 600px) {
-      .hero-title { font-size: 2rem; }
-      .form-grid  { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2,1fr); }
-      .tips-grid  { grid-template-columns: 1fr; }
-      .bar-chart  { gap: 8px; height: 180px; }
-      .result-header { flex-direction: column; gap: 12px; }
+    @media(max-width:600px){
+      .hero-title{font-size:2rem}
+      .form-grid{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .tips-grid{grid-template-columns:1fr}
+      .bar-chart{gap:8px;height:180px}
+      .result-header{flex-direction:column;gap:12px}
     }
   </style>
 </head>
@@ -224,7 +213,6 @@
   </header>
 
   <main>
-
     <!-- STEP 1 -->
     <div class="card" id="step1">
       <div class="step-label">Step 1 of 2</div>
@@ -232,7 +220,7 @@
       <div class="form-grid">
         <div class="form-group full">
           <label>Exam / Subject Name</label>
-          <input type="text" id="examName" placeholder="e.g. Physics, Maths, DSA..."/>
+          <input type="text" id="examName" placeholder="e.g. Physics, Maths, DSA, Chemistry..."/>
         </div>
         <div class="form-group">
           <label><i class="fas fa-list-ol"></i> Total Chapters</label>
@@ -280,8 +268,12 @@
         </div>
         <button class="btn-reset" onclick="resetAll()"><i class="fas fa-redo"></i> Start Over</button>
       </div>
+
+      <!-- Stats -->
       <div class="stats-grid" id="overviewStats"></div>
-      <div class="card chart-card">
+
+      <!-- Bar Chart -->
+      <div class="card">
         <div class="chart-header">
           <h3><i class="fas fa-chart-bar"></i> Time Allocation per Chapter</h3>
           <div class="chart-legend">
@@ -292,26 +284,34 @@
         </div>
         <div class="bar-chart" id="barChart"></div>
       </div>
+
+      <!-- Priority -->
       <div class="card">
         <h3><i class="fas fa-sort-amount-down"></i> Study Priority Order</h3>
         <p class="hint">Study hardest chapters first when your mind is fresh.</p>
         <div class="priority-list" id="priorityList"></div>
       </div>
+
+      <!-- Daily Plan -->
       <div class="card">
         <h3><i class="fas fa-calendar-check"></i> Your Daily Study Plan</h3>
         <div class="daily-plan" id="dailyPlan"></div>
       </div>
+
+      <!-- Tips -->
       <div class="card tips-card">
         <h3><i class="fas fa-lightbulb"></i> Strategy Tips</h3>
         <div class="tips-grid" id="tipsGrid"></div>
       </div>
+
+      <!-- Chapter-wise Learning Guide -->
       <div class="card">
         <h3><i class="fas fa-graduation-cap"></i> Chapter-wise Learning Guide</h3>
-        <p class="hint">6 personalized preparation tips for each chapter based on its difficulty.</p>
+        <p class="hint">6 personalized tips + recommended YouTube channels for each chapter.</p>
         <div class="chap-suggest-list" id="chapSuggestions"></div>
       </div>
-    </div>
 
+    </div>
   </main>
 
   <footer class="footer">
@@ -324,6 +324,78 @@
 const DIFF_WEIGHT = { Easy: 1, Medium: 1.8, Hard: 3 };
 let examData = {};
 
+// ── YouTube channel database by subject ──────────────────────────────
+const YT_DB = {
+  physics: [
+    { name: "Physics Wallah (PW)", url: "https://www.youtube.com/@PhysicsWallah", desc: "Best for JEE/NEET Physics concepts" },
+    { name: "Vedantu JEE", url: "https://www.youtube.com/@VedantuJEEEnglish", desc: "Concept + Problem Solving" },
+    { name: "Khan Academy Physics", url: "https://www.youtube.com/c/khanacademy", desc: "Free concept-based learning" },
+    { name: "Unacademy Physics", url: "https://www.youtube.com/@unacademy", desc: "Live sessions & mock tests" },
+  ],
+  maths: [
+    { name: "3Blue1Brown", url: "https://www.youtube.com/@3blue1brown", desc: "Visual maths — best in the world" },
+    { name: "Khan Academy Maths", url: "https://www.youtube.com/c/khanacademy", desc: "From basics to advanced" },
+    { name: "Vedantu Maths", url: "https://www.youtube.com/@VedantuJEEEnglish", desc: "JEE/CBSE Math problem solving" },
+    { name: "Cuemath", url: "https://www.youtube.com/@Cuemath", desc: "Concept clarity + shortcuts" },
+  ],
+  chemistry: [
+    { name: "Physics Wallah Chemistry", url: "https://www.youtube.com/@PhysicsWallah", desc: "Full Chemistry course free" },
+    { name: "Vedantu Chemistry", url: "https://www.youtube.com/@VedantuJEEEnglish", desc: "JEE/NEET Chemistry" },
+    { name: "Khan Academy Chemistry", url: "https://www.youtube.com/c/khanacademy", desc: "Organic, Inorganic & Physical" },
+    { name: "Unacademy NEET", url: "https://www.youtube.com/@unacademy", desc: "NEET Chemistry live sessions" },
+  ],
+  biology: [
+    { name: "Amoeba Sisters", url: "https://www.youtube.com/@AmoebaSisters", desc: "Animated biology — super clear" },
+    { name: "Khan Academy Biology", url: "https://www.youtube.com/c/khanacademy", desc: "Free full biology course" },
+    { name: "Biology with Miriam", url: "https://www.youtube.com/@BiologywithMiriam", desc: "NEET Biology specialist" },
+    { name: "Vedantu Biology", url: "https://www.youtube.com/@VedantuNEET", desc: "NEET Biology full coverage" },
+  ],
+  dsa: [
+    { name: "Abdul Bari", url: "https://www.youtube.com/@abdul_bari", desc: "Best DSA from scratch — must watch" },
+    { name: "Striver (TakeUForward)", url: "https://www.youtube.com/@takeUforward", desc: "DSA sheets & problem solving" },
+    { name: "CodeWithHarry (DSA)", url: "https://www.youtube.com/@CodeWithHarry", desc: "Hindi DSA playlist" },
+    { name: "Apna College DSA", url: "https://www.youtube.com/@ApnaCollegeOfficial", desc: "Full DSA course in Hindi" },
+  ],
+  programming: [
+    { name: "CS50 Harvard", url: "https://www.youtube.com/@cs50", desc: "World's best programming course (free)" },
+    { name: "CodeWithHarry", url: "https://www.youtube.com/@CodeWithHarry", desc: "Python, Web Dev in Hindi" },
+    { name: "Traversy Media", url: "https://www.youtube.com/@TraversyMedia", desc: "Web Development tutorials" },
+    { name: "Fireship", url: "https://www.youtube.com/@Fireship", desc: "Fast, modern programming concepts" },
+  ],
+  python: [
+    { name: "CodeWithHarry Python", url: "https://www.youtube.com/@CodeWithHarry", desc: "Full Python course in Hindi" },
+    { name: "Tech With Tim", url: "https://www.youtube.com/@TechWithTim", desc: "Python projects & tutorials" },
+    { name: "Corey Schafer Python", url: "https://www.youtube.com/@coreyms", desc: "In-depth Python tutorials" },
+    { name: "CS Dojo", url: "https://www.youtube.com/@CSDojo", desc: "Python for beginners" },
+  ],
+  ai: [
+    { name: "3Blue1Brown (Neural Nets)", url: "https://www.youtube.com/@3blue1brown", desc: "Neural networks explained visually" },
+    { name: "Sentdex", url: "https://www.youtube.com/@sentdex", desc: "Python ML & AI hands-on" },
+    { name: "Andrej Karpathy", url: "https://www.youtube.com/@AndrejKarpathy", desc: "Deep Learning from scratch" },
+    { name: "StatQuest (ML)", url: "https://www.youtube.com/@statquest", desc: "Machine Learning explained simply" },
+  ],
+  default: [
+    { name: "Khan Academy", url: "https://www.youtube.com/c/khanacademy", desc: "Free learning for any subject" },
+    { name: "CrashCourse", url: "https://www.youtube.com/@crashcourse", desc: "Quick visual overviews of any topic" },
+    { name: "Unacademy", url: "https://www.youtube.com/@unacademy", desc: "Indian competitive exam preparation" },
+    { name: "Vedantu", url: "https://www.youtube.com/@VedantuJEEEnglish", desc: "Live classes & free courses" },
+  ]
+};
+
+function getYTChannels(subject) {
+  const s = subject.toLowerCase();
+  if (s.includes("physics")) return YT_DB.physics;
+  if (s.includes("math") || s.includes("maths")) return YT_DB.maths;
+  if (s.includes("chem")) return YT_DB.chemistry;
+  if (s.includes("bio")) return YT_DB.biology;
+  if (s.includes("dsa") || s.includes("data struct") || s.includes("algorithm")) return YT_DB.dsa;
+  if (s.includes("ai") || s.includes("ml") || s.includes("machine") || s.includes("deep")) return YT_DB.ai;
+  if (s.includes("python")) return YT_DB.python;
+  if (s.includes("program") || s.includes("code") || s.includes("web") || s.includes("java") || s.includes("c++")) return YT_DB.programming;
+  return YT_DB.default;
+}
+
+// ── Navigation ────────────────────────────────────────────────────
 function nextStep() {
   const chapCount  = parseInt(document.getElementById("chapCount").value);
   const totalHours = parseFloat(document.getElementById("totalHours").value);
@@ -344,10 +416,9 @@ function prevStep() {
 }
 
 function buildChapterForm() {
-  const n = examData.chapCount;
   const container = document.getElementById("chaptersForm");
   container.innerHTML = "";
-  for (let i = 1; i <= n; i++) {
+  for (let i = 1; i <= examData.chapCount; i++) {
     const row = document.createElement("div");
     row.className = "chapter-row";
     row.innerHTML = `
@@ -364,6 +435,7 @@ function buildChapterForm() {
   }
 }
 
+// ── Generate ────────────────────────────────────────────────────────
 function generateStrategy() {
   const n = examData.chapCount;
   const chapters = [];
@@ -391,7 +463,7 @@ function generateStrategy() {
   renderPriority(sorted);
   renderDailyPlan(sorted, hoursPerDay);
   renderTips(chapters, examData, sr, hoursPerDay);
-  renderChapterSuggestions(chapters);
+  renderChapterSuggestions(chapters, examData.name);
 
   document.getElementById("resultTitle").textContent = `Strategy for "${examData.name}"`;
   document.getElementById("resultSub").textContent = `${n} chapters · ${examData.totalHours}h total · ${examData.daysLeft} days · ${examData.chances} chance${examData.chances > 1 ? "s" : ""}`;
@@ -400,6 +472,7 @@ function generateStrategy() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// ── Stats ───────────────────────────────────────────────────────────
 function renderStats(chapters, sr, hoursPerDay) {
   const items = [
     { num: examData.chapCount, label: "Chapters", color: "#a78bfa" },
@@ -412,6 +485,7 @@ function renderStats(chapters, sr, hoursPerDay) {
   ).join("");
 }
 
+// ── Bar Chart ───────────────────────────────────────────────────────
 function renderBarChart(chapters) {
   const chart = document.getElementById("barChart");
   chart.innerHTML = "";
@@ -430,6 +504,7 @@ function renderBarChart(chapters) {
   }));
 }
 
+// ── Priority ────────────────────────────────────────────────────────
 function renderPriority(sorted) {
   document.getElementById("priorityList").innerHTML = sorted.map((c, i) => {
     const rc = i===0?"rank-1":i===1?"rank-2":i===2?"rank-3":"rank-other";
@@ -440,18 +515,17 @@ function renderPriority(sorted) {
       <div class="priority-meta">
         <span class="diff-tag diff-${c.diff.toLowerCase()}">${c.diff}</span>
         <span class="hour-tag"><i class="fas fa-clock"></i> ${c.hours}h</span>
-      </div>
-    </div>`;
+      </div></div>`;
   }).join("");
 }
 
+// ── Daily Plan ──────────────────────────────────────────────────────
 function renderDailyPlan(sorted, hoursPerDay) {
   const plan = document.getElementById("dailyPlan");
   plan.innerHTML = "";
-  let remaining = sorted.map(c => ({ ...c, hoursLeft: c.hours }));
   let schedule = [], dayChaps = [], dayUsed = 0, dayLeft = hoursPerDay;
-  remaining.forEach((chap, idx) => {
-    let needed = chap.hoursLeft;
+  sorted.forEach((chap) => {
+    let needed = chap.hours;
     while (needed > 0.05) {
       const use = Math.min(needed, dayLeft);
       dayChaps.push({ name: chap.name, diff: chap.diff, hours: parseFloat(use.toFixed(1)) });
@@ -481,6 +555,7 @@ function renderDailyPlan(sorted, hoursPerDay) {
   }
 }
 
+// ── Tips ────────────────────────────────────────────────────────────
 function renderTips(chapters, data, sr, hoursPerDay) {
   const hc = chapters.filter(c=>c.diff==="Hard").length;
   const ec = chapters.filter(c=>c.diff==="Easy").length;
@@ -488,22 +563,23 @@ function renderTips(chapters, data, sr, hoursPerDay) {
     { icon:"🔴", title:"Hard Chapters First", text:`You have ${hc} hard chapter${hc!==1?"s":""}. Tackle them when your focus is highest.` },
     { icon:"⏱️", title:`${hoursPerDay}h Per Day`, text: hoursPerDay>=4?"Great daily commitment! Stick to this schedule.":"Try to squeeze 1–2 extra hours if possible." },
     { icon: data.chances>1?"✅":"⚠️", title: data.chances>1?`${data.chances} Chances Available`:"Only 1 Chance!", text: data.chances>1?"Still aim for your best in the first attempt.":"No second chance. Be thorough with every chapter." },
-    { icon:"🟢", title:"Easy Chapters = Confidence", text: ec>0?`${ec} easy chapter${ec!==1?"s":""} can be quickly revised before the exam for confidence.`:"Short breaks between tough topics prevent burnout." },
-    { icon: sr>=70?"🏆":"📈", title:`${sr}% Success Rate`, text: sr>=80?"Excellent! Follow the plan and you're well set.":sr>=60?"Good chance — focus on hard chapters.":"Tight timeline! Increase daily hours, cut distractions." },
-    { icon:"📅", title:`${data.daysLeft} Days to Exam`, text: data.daysLeft>=7?"Enough time if you follow the daily plan.":"Short timeline! Follow the plan strictly, no skipping." }
+    { icon:"🟢", title:"Easy Chapters = Confidence", text: ec>0?`${ec} easy chapter${ec!==1?"s":""} — quick revision boosts confidence before exam.`:"Short breaks between tough topics prevent burnout." },
+    { icon: sr>=70?"🏆":"📈", title:`${sr}% Success Rate`, text: sr>=80?"Excellent! Follow the plan and you're well set.":sr>=60?"Good chance — stay consistent.":"Tight timeline! Increase hours, cut distractions." },
+    { icon:"📅", title:`${data.daysLeft} Days to Exam`, text: data.daysLeft>=7?"Enough time if you follow the daily plan.":"Short timeline! Follow the plan strictly." }
   ];
   document.getElementById("tipsGrid").innerHTML = tips.map(t =>
     `<div class="tip-item"><div class="tip-icon">${t.icon}</div><div><div class="tip-title">${t.title}</div><div class="tip-text">${t.text}</div></div></div>`
   ).join("");
 }
 
-function renderChapterSuggestions(chapters) {
+// ── Chapter-wise Learning Guide + YouTube ───────────────────────────
+function renderChapterSuggestions(chapters, subject) {
   const TIPS = {
     Easy: [
       "Quick 20-min revision sessions are enough — don't over-invest time here.",
       "Make flashcards for key terms and formulas of this chapter.",
       "Self-test after every session to confirm you actually understood it.",
-      "Link the concepts to real-world examples for stronger memory.",
+      "Link concepts to real-world examples for stronger long-term memory.",
       "Keep a 1-page summary note — perfect for last-day revision.",
       "This is your scoring zone! Revise it once 2 days before the exam."
     ],
@@ -516,8 +592,8 @@ function renderChapterSuggestions(chapters) {
       "Use 45-minute focused Pomodoro sessions — then take a 10-min break."
     ],
     Hard: [
-      "Start this chapter first — never save hard topics for the last day.",
-      "Watch a short video explanation before reading to build context.",
+      "Start this chapter FIRST — never save hard topics for the last day.",
+      "Watch a short YouTube video before reading to build mental context.",
       "Make a dedicated formula/concept sheet just for this chapter.",
       "Revisit this chapter at least 3 times spaced across your study days.",
       "Discuss the hardest concepts with a classmate or explain them out loud.",
@@ -525,15 +601,31 @@ function renderChapterSuggestions(chapters) {
     ]
   };
 
-  const container = document.getElementById("chapSuggestions");
-  container.innerHTML = chapters.map((c, i) => {
+  const channels = getYTChannels(subject);
+  const ytHTML = `
+    <div class="yt-section">
+      <div class="yt-label"><i class="fab fa-youtube"></i> Recommended YouTube Channels for ${subject}</div>
+      <div class="yt-cards">
+        ${channels.map(ch => `
+          <a class="yt-card" href="${ch.url}" target="_blank" rel="noopener">
+            <div class="yt-icon"><i class="fab fa-youtube"></i></div>
+            <div class="yt-info">
+              <div class="yt-name">${ch.name}</div>
+              <div class="yt-desc">${ch.desc}</div>
+            </div>
+            <i class="fas fa-external-link-alt yt-arrow"></i>
+          </a>
+        `).join("")}
+      </div>
+    </div>`;
+
+  document.getElementById("chapSuggestions").innerHTML = chapters.map((c, i) => {
     const cls = c.diff.toLowerCase();
     const pts = TIPS[c.diff].map((tip, j) => `
       <li>
         <span class="pt-num pt-${cls}">${j+1}</span>
         <span>${tip}</span>
-      </li>
-    `).join("");
+      </li>`).join("");
     return `
       <div class="chap-suggest-item">
         <div class="chap-suggest-header">
@@ -544,12 +636,13 @@ function renderChapterSuggestions(chapters) {
         </div>
         <div class="chap-suggest-body">
           <ul class="suggest-points">${pts}</ul>
+          ${i === 0 ? ytHTML : ""}
         </div>
-      </div>
-    `;
+      </div>`;
   }).join("");
 }
 
+// ── Reset ────────────────────────────────────────────────────────────
 function resetAll() {
   document.getElementById("results").classList.add("hidden");
   document.getElementById("step2").classList.add("hidden");
