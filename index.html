@@ -5,121 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Exam Strategy Simulator</title>
   <link rel="stylesheet" href="style.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 </head>
 <body>
 
-<div class="page">
+<div class="app">
 
-  <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <i class="fas fa-graduation-cap"></i>
-      <span>Exam Strategy Simulator</span>
+  <!-- ── HERO HEADER ── -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge"><i class="fas fa-bolt"></i> Smart Study Planner</div>
+      <h1 class="hero-title">Exam Strategy<br/><span class="gradient-text">Simulator</span></h1>
+      <p class="hero-sub">Tell us your chapters, difficulty & time — we'll build your perfect strategy.</p>
     </div>
-    <p class="tagline">Know your score. Fix your strategy.</p>
   </header>
 
   <main class="main">
 
-    <!-- Form Card -->
-    <div class="card form-card">
-      <h2><i class="fas fa-calculator"></i> Enter Exam Details</h2>
-
-      <div id="alertBox" class="alert error" style="display:none"></div>
+    <!-- ── STEP 1: OVERVIEW ── -->
+    <div class="card" id="step1">
+      <div class="step-label">Step 1 of 2</div>
+      <h2><i class="fas fa-book-open"></i> Exam Overview</h2>
 
       <div class="form-grid">
-        <div class="form-group">
-          <label>Total Questions</label>
-          <input type="number" id="total" placeholder="e.g. 100" min="1"/>
+        <div class="form-group full">
+          <label>Exam / Subject Name</label>
+          <input type="text" id="examName" placeholder="e.g. Physics, Maths, DSA..."/>
         </div>
         <div class="form-group">
-          <label>Correct Answers</label>
-          <input type="number" id="correct" placeholder="e.g. 70" min="0"/>
+          <label><i class="fas fa-list-ol"></i> Total Chapters</label>
+          <input type="number" id="chapCount" placeholder="e.g. 5" min="1" max="20" oninput="buildChapterForm()"/>
         </div>
         <div class="form-group">
-          <label>Incorrect Answers</label>
-          <input type="number" id="incorrect" placeholder="e.g. 20" min="0"/>
+          <label><i class="fas fa-clock"></i> Total Time Available (hours)</label>
+          <input type="number" id="totalHours" placeholder="e.g. 20" min="1"/>
         </div>
         <div class="form-group">
-          <label>Skipped Questions</label>
-          <input type="number" id="skipped" placeholder="e.g. 10" min="0"/>
+          <label><i class="fas fa-redo"></i> Exam Attempts / Chances</label>
+          <select id="chances">
+            <option value="1">1 Chance (Final Exam)</option>
+            <option value="2">2 Chances</option>
+            <option value="3">3 Chances</option>
+            <option value="4">4+ Chances</option>
+          </select>
         </div>
         <div class="form-group">
-          <label>Marks per Correct Answer</label>
-          <input type="number" id="marksRight" placeholder="e.g. 4" step="0.25"/>
-        </div>
-        <div class="form-group">
-          <label>Negative Marks per Wrong</label>
-          <input type="number" id="marksWrong" placeholder="e.g. 1 (0 if none)" step="0.25" min="0"/>
+          <label><i class="fas fa-calendar-alt"></i> Days Until Exam</label>
+          <input type="number" id="daysLeft" placeholder="e.g. 7" min="1"/>
         </div>
       </div>
 
-      <button onclick="simulate()" class="btn-submit">
-        <i class="fas fa-chart-bar"></i> Simulate Score
+      <button class="btn-next" onclick="nextStep()">
+        Next: Add Chapters <i class="fas fa-arrow-right"></i>
       </button>
     </div>
 
-    <!-- Result Card (hidden by default) -->
-    <div class="card result-card" id="resultCard" style="display:none">
-      <h2><i class="fas fa-poll"></i> Your Result</h2>
+    <!-- ── STEP 2: CHAPTERS ── -->
+    <div class="card hidden" id="step2">
+      <div class="step-label">Step 2 of 2</div>
+      <h2><i class="fas fa-layer-group"></i> Chapter Details</h2>
+      <p class="hint">Rate each chapter's difficulty so we can allocate your time wisely.</p>
+      <div id="chaptersForm"></div>
 
-      <!-- Score Banner -->
-      <div class="score-banner" id="scoreBanner">
-        <div class="score-main">
-          <span class="score-num" id="resScore">0</span>
-          <span class="score-max" id="resMax">/0</span>
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep()">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+        <button class="btn-generate" onclick="generateStrategy()">
+          <i class="fas fa-magic"></i> Generate My Strategy
+        </button>
+      </div>
+    </div>
+
+    <!-- ── RESULTS ── -->
+    <div id="results" class="hidden">
+
+      <!-- Result Header -->
+      <div class="result-header">
+        <div class="result-title-wrap">
+          <h2 id="resultTitle">Your Strategy is Ready!</h2>
+          <p id="resultSub" class="result-sub"></p>
         </div>
-        <div class="grade-badge" id="resGrade">-</div>
+        <button class="btn-reset" onclick="resetAll()">
+          <i class="fas fa-redo"></i> Start Over
+        </button>
       </div>
 
-      <!-- Stats Row -->
-      <div class="stats-row">
-        <div class="stat">
-          <span class="stat-val green" id="resCorrect">0</span>
-          <span class="stat-label">Correct</span>
+      <!-- Overview Stats -->
+      <div class="stats-grid" id="overviewStats"></div>
+
+      <!-- Bar Chart -->
+      <div class="card chart-card">
+        <div class="chart-header">
+          <h3><i class="fas fa-chart-bar"></i> Time Allocation per Chapter</h3>
+          <div class="chart-legend">
+            <span class="legend-dot easy"></span>Easy
+            <span class="legend-dot medium"></span>Medium
+            <span class="legend-dot hard"></span>Hard
+          </div>
         </div>
-        <div class="stat">
-          <span class="stat-val red" id="resIncorrect">0</span>
-          <span class="stat-label">Incorrect</span>
-        </div>
-        <div class="stat">
-          <span class="stat-val muted" id="resSkipped">0</span>
-          <span class="stat-label">Skipped</span>
-        </div>
-        <div class="stat">
-          <span class="stat-val cyan" id="resAccuracy">0%</span>
-          <span class="stat-label">Accuracy</span>
-        </div>
-        <div class="stat">
-          <span class="stat-val purple" id="resPercent">0%</span>
-          <span class="stat-label">Score %</span>
-        </div>
+        <div class="bar-chart" id="barChart"></div>
       </div>
 
-      <!-- Progress Bar -->
-      <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      <!-- Chapter Priority Table -->
+      <div class="card">
+        <h3><i class="fas fa-sort-amount-down"></i> Study Priority Order</h3>
+        <p class="hint">Study hardest chapters first when your mind is fresh.</p>
+        <div class="priority-list" id="priorityList"></div>
       </div>
 
-      <!-- Tips -->
-      <div class="tips-box">
+      <!-- Daily Plan -->
+      <div class="card">
+        <h3><i class="fas fa-calendar-check"></i> Your Daily Study Plan</h3>
+        <div class="daily-plan" id="dailyPlan"></div>
+      </div>
+
+      <!-- Strategy Tips -->
+      <div class="card tips-card">
         <h3><i class="fas fa-lightbulb"></i> Strategy Tips</h3>
-        <ul id="tipsList"></ul>
+        <div class="tips-grid" id="tipsGrid"></div>
       </div>
 
-      <!-- Try Again -->
-      <button onclick="resetForm()" class="btn-reset">
-        <i class="fas fa-redo"></i> Simulate Again
-      </button>
     </div>
 
   </main>
 
   <footer class="footer">
     Made by <a href="https://github.com/MohammedShakib-645" target="_blank">Mohammed Shakib</a>
-    · Python + Flask + HTML + CSS
+    &nbsp;·&nbsp; Python + Flask + HTML + CSS
   </footer>
 
 </div>
