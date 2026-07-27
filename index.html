@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Strategy Simulator</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Exam Strategy Simulator</span>
+    </div>
+    <p class="tagline">Know your score. Fix your strategy.</p>
+  </header>
+
+  <main class="main">
+
+    <!-- Form Card -->
+    <div class="card form-card">
+      <h2><i class="fas fa-calculator"></i> Enter Exam Details</h2>
+
+      <div id="alertBox" class="alert error" style="display:none"></div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Total Questions</label>
+          <input type="number" id="total" placeholder="e.g. 100" min="1"/>
+        </div>
+        <div class="form-group">
+          <label>Correct Answers</label>
+          <input type="number" id="correct" placeholder="e.g. 70" min="0"/>
+        </div>
+        <div class="form-group">
+          <label>Incorrect Answers</label>
+          <input type="number" id="incorrect" placeholder="e.g. 20" min="0"/>
+        </div>
+        <div class="form-group">
+          <label>Skipped Questions</label>
+          <input type="number" id="skipped" placeholder="e.g. 10" min="0"/>
+        </div>
+        <div class="form-group">
+          <label>Marks per Correct Answer</label>
+          <input type="number" id="marksRight" placeholder="e.g. 4" step="0.25"/>
+        </div>
+        <div class="form-group">
+          <label>Negative Marks per Wrong</label>
+          <input type="number" id="marksWrong" placeholder="e.g. 1 (0 if none)" step="0.25" min="0"/>
+        </div>
+      </div>
+
+      <button onclick="simulate()" class="btn-submit">
+        <i class="fas fa-chart-bar"></i> Simulate Score
+      </button>
+    </div>
+
+    <!-- Result Card (hidden by default) -->
+    <div class="card result-card" id="resultCard" style="display:none">
+      <h2><i class="fas fa-poll"></i> Your Result</h2>
+
+      <!-- Score Banner -->
+      <div class="score-banner" id="scoreBanner">
+        <div class="score-main">
+          <span class="score-num" id="resScore">0</span>
+          <span class="score-max" id="resMax">/0</span>
+        </div>
+        <div class="grade-badge" id="resGrade">-</div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-val green" id="resCorrect">0</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val red" id="resIncorrect">0</span>
+          <span class="stat-label">Incorrect</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val muted" id="resSkipped">0</span>
+          <span class="stat-label">Skipped</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val cyan" id="resAccuracy">0%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val purple" id="resPercent">0%</span>
+          <span class="stat-label">Score %</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips-box">
+        <h3><i class="fas fa-lightbulb"></i> Strategy Tips</h3>
+        <ul id="tipsList"></ul>
+      </div>
+
+      <!-- Try Again -->
+      <button onclick="resetForm()" class="btn-reset">
+        <i class="fas fa-redo"></i> Simulate Again
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    Made by <a href="https://github.com/MohammedShakib-645" target="_blank">Mohammed Shakib</a>
+    · Python + Flask + HTML + CSS
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
