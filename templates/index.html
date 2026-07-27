@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Strategy Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>Exam Strategy Simulator</span>
+        </div>
+        <p class="tagline">Know your score. Fix your strategy.</p>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- Form Card -->
+      <div class="card form-card">
+        <h2><i class="fas fa-calculator"></i> Enter Exam Details</h2>
+
+        {% if error %}
+        <div class="alert error">
+          <i class="fas fa-exclamation-circle"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/calculate">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Total Questions</label>
+              <input type="number" name="total" placeholder="e.g. 100" required min="1"/>
+            </div>
+
+            <div class="form-group">
+              <label>Correct Answers</label>
+              <input type="number" name="correct" placeholder="e.g. 70" required min="0"/>
+            </div>
+
+            <div class="form-group">
+              <label>Incorrect Answers</label>
+              <input type="number" name="incorrect" placeholder="e.g. 20" required min="0"/>
+            </div>
+
+            <div class="form-group">
+              <label>Skipped Questions</label>
+              <input type="number" name="skipped" placeholder="e.g. 10" required min="0"/>
+            </div>
+
+            <div class="form-group">
+              <label>Marks per Correct Answer</label>
+              <input type="number" name="marks_right" placeholder="e.g. 4" step="0.25" required/>
+            </div>
+
+            <div class="form-group">
+              <label>Negative Marks per Wrong</label>
+              <input type="number" name="marks_wrong" placeholder="e.g. 1 (0 if none)" step="0.25" required min="0"/>
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-chart-bar"></i> Simulate Score
+          </button>
+        </form>
+      </div>
+
+      <!-- Result Card -->
+      {% if result %}
+      <div class="card result-card">
+        <h2><i class="fas fa-poll"></i> Your Result</h2>
+
+        <!-- Score Overview -->
+        <div class="score-banner grade-{{ result.grade | lower | replace('+', 'plus') }}">
+          <div class="score-main">
+            <span class="score-num">{{ result.score }}</span>
+            <span class="score-max">/ {{ result.max_score }}</span>
+          </div>
+          <div class="grade-badge">{{ result.grade }}</div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-val green">{{ result.correct }}</span>
+            <span class="stat-label">Correct</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val red">{{ result.incorrect }}</span>
+            <span class="stat-label">Incorrect</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val muted">{{ result.skipped }}</span>
+            <span class="stat-label">Skipped</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val cyan">{{ result.accuracy }}%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val purple">{{ result.percentage }}%</span>
+            <span class="stat-label">Score %</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrap">
+          <div class="progress-bar" style="width: {{ [result.percentage, 100] | min }}%"></div>
+        </div>
+
+        <!-- Strategy Tips -->
+        <div class="tips-box">
+          <h3><i class="fas fa-lightbulb"></i> Strategy Tips</h3>
+          <ul>
+            {% for tip in result.tips %}
+            <li><i class="fas fa-arrow-right"></i> {{ tip }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Try Again -->
+        <a href="/" class="btn-reset">
+          <i class="fas fa-redo"></i> Simulate Again
+        </a>
+      </div>
+      {% endif %}
+
+    </main>
+
+    <footer class="footer">
+      Made by <a href="https://github.com/MohammedShakib-645" target="_blank">Mohammed Shakib</a> · Python + Flask + HTML + CSS
+    </footer>
+
+  </div>
+
+</body>
+</html>
